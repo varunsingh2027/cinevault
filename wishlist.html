@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault | Wishlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav id="navbar">
+        <div class="nav-brand">CineVault<span>.</span></div>
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="features.html">Features</a>
+            <a href="gallery.html" class="active">Archive</a>
+            <a href="wishlist.html">Wishlist</a>
+        </div>
+        <div class="nav-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" placeholder="Search titles...">
+            <div id="searchSuggestions" class="suggestions-dropdown hidden"></div>
+        </div>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">🌓</button>
+    </nav>
+
+    <!-- Main Gallery -->
+    <section id="gallery" class="gallery-section container fade-in-section" style="margin-top: 120px;">
+        <h2 class="section-title">My Wishlist</h2>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="thriller">Thriller</button>
+            <button class="tab-btn" data-filter="drama">Drama</button>
+            <button class="tab-btn" data-filter="scifi">Sci-Fi</button>
+            <button class="tab-btn" data-filter="action">Action</button>
+        </div>
+
+        <div class="movie-grid" id="wishlistGrid"></div></section>
+
+    <!-- Glassmorphism Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-layout">
+                <div class="modal-poster">
+                    <img id="modalImg" src="" alt="Movie Poster" loading="lazy">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">Movie Title</h2>
+                    <div class="modal-meta">
+                        <span class="meta-rating" id="modalRating">★ 0.0</span>
+                        <span class="meta-writer">Written by <strong id="modalWriter">Name</strong></span>
+                    </div>
+                    <p class="modal-summary" id="modalSummary">Summary goes here.</p>
+                    <a id="modalTrailerBtn" href="#" target="_blank" class="btn-primary" style="margin-top: 20px; display: inline-block; text-decoration: none;">Watch Trailer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

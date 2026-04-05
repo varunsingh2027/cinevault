@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CineVault | Home</title>
+    <meta name="description" content="Unlock the World of Cinema. Explore an extensive movie archive, discover new masterpieces, and immerse yourself in the art of storytelling without distractions.">
+    <!-- Production optimizations -->
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://image.tmdb.org">
+    <link rel="preconnect" href="https://beam-images.warnermediacdn.com">
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000">
+    
     <!-- Modern Font Pairing -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +22,23 @@
     <!-- Sticky Navbar -->
     <nav id="navbar">
         <div class="nav-brand">CineVault<span>.</span></div>
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
         <div class="nav-links">
             <a href="index.html" class="active">Home</a>
             <a href="about.html">About</a>
             <a href="features.html">Features</a>
             <a href="gallery.html">Archive</a>
+            <a href="wishlist.html">Wishlist</a>
         </div>
         <div class="nav-search">
             <!-- Inline SVG for Search Icon -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="text" id="searchInput" placeholder="Search titles, writers...">
+            <div id="searchSuggestions" class="suggestions-dropdown hidden"></div>
         </div>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">🌓</button>
     </nav>
 
     <section class="hero">
@@ -34,7 +47,7 @@
     
     <!-- Cinematic Lighting & Background -->
     <div class="hero-bg">
-        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000" alt="Cinematic Background">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000" alt="Cinematic Background" fetchpriority="high" decoding="sync" loading="lazy">
         <div class="hero-overlay"></div>
     </div>
 
@@ -46,8 +59,7 @@
             </div>
             <!-- Replace your standalone <h1> with this integrated title group -->
             <h1 class="hero-title fade-in-up">CineVault</h1>
-            <div class="cinematic-signature">by Akshat Tripathi</div>
-            <p class="hero-subtitle fade-in-up">Unlock the World of Cinema</p>
+        <div class="cinematic-signature">by Varun Singh</div>
             
             
             <div class="hero-btns fade-in-up">
@@ -59,7 +71,7 @@
         <div class="hero-secondary fade-in-right">
             <div class="floating-card">
                 <div class="card-glow"></div>
-                <img src="https://image.tmdb.org/t/p/w500/8GxvA9zDZUG6uCRhvSj1GPpPm6N.jpg" alt="Featured Poster">
+                <img src="https://image.tmdb.org/t/p/w500/8GxvA9zDZUG6uCRhvSj1GPpPm6N.jpg" alt="Featured Poster" fetchpriority="high" decoding="sync" loading="lazy">
                 <div class="card-meta">
                     <span class="rating">★ 9.4</span>
                     <span class="year">2024</span>
@@ -141,7 +153,7 @@
             <span class="close" onclick="closeModal()">&times;</span>
             <div class="modal-layout">
                 <div class="modal-poster">
-                    <img id="modalImg" src="" alt="Movie Poster">
+                    <img id="modalImg" src="" alt="Movie Poster" loading="lazy">
                 </div>
                 <div class="modal-info">
                     <h2 id="modalTitle">Movie Title</h2>
@@ -151,7 +163,7 @@
                     </div>
                     <p class="modal-summary" id="modalSummary">Summary goes here.</p>
                     <!-- Inside your #movieModal block -->
-                    <button class="btn-primary" style="margin-top: 25px;">Watch Trailer</button>
+                    <a id="modalTrailerBtn" href="#" target="_blank" class="btn-primary" style="margin-top: 25px; display: inline-block; text-decoration: none;">Watch Trailer</a>
                 </div>
             </div>
         </div>
